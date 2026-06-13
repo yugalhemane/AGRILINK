@@ -1,0 +1,210 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 15, 23, 42;
+  --background-start-rgb: 244, 246, 250;
+  --background-end-rgb: 255, 255, 255;
+  
+  --background: 220 14% 96%;
+  --foreground: 222 47% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 47% 11%;
+  --primary: 152 62% 35%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 142 76% 92%;
+  --secondary-foreground: 152 62% 15%;
+  --muted: 210 40% 96.1%;
+  --muted-foreground: 215.4 16.3% 46.9%;
+  --accent: 142 76% 92%;
+  --accent-foreground: 152 62% 15%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 214.3 32% 91.4%;
+  --input: 214.3 32% 91.4%;
+  --ring: 152 62% 35%;
+  
+  /* Custom Stitch variables */
+  --outline-variant: #cbd5e1;
+  --on-surface-variant: #475569;
+  --on-surface: #0f172a;
+  --surface-container-low: #f8fafc;
+  --surface-container: #ffffff;
+  --surface-container-high: #f1f5f9;
+  --surface-container-lowest: #e2e8f0;
+  --surface-container-highest: #cbd5e1;
+  --surface-bright: #ffffff;
+  --outline: #64748b;
+  --glass-background: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(226, 232, 240, 0.8);
+}
+
+.dark {
+  --foreground-rgb: 255, 255, 255;
+  --background-start-rgb: 0, 0, 0;
+  --background-end-rgb: 0, 0, 0;
+  
+  --background: 225 27% 9%;
+  --foreground: 232 31% 91%;
+  --card: 226 19% 14%;
+  --card-foreground: 232 31% 91%;
+  --popover: 226 19% 14%;
+  --popover-foreground: 232 31% 91%;
+  --primary: 152 62% 63%;
+  --primary-foreground: 225 27% 9%;
+  --secondary: 137 100% 74%;
+  --secondary-foreground: 225 27% 9%;
+  --muted: 226 14% 18%;
+  --muted-foreground: 142 16% 77%;
+  --accent: 150 96% 46%;
+  --accent-foreground: 225 27% 9%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 146 10% 27%;
+  --input: 225 21% 12%;
+  --ring: 152 62% 63%;
+  
+  /* Custom Stitch variables */
+  --outline-variant: #3d4a42;
+  --on-surface-variant: #bccac0;
+  --on-surface: #e0e2ef;
+  --surface-container-low: #181b25;
+  --surface-container: #1c1f29;
+  --surface-container-high: #272a34;
+  --surface-container-lowest: #0b0e17;
+  --surface-container-highest: #31343f;
+  --surface-bright: #363943;
+  --outline: #87948b;
+  --glass-background: rgba(28, 31, 41, 0.6);
+  --glass-border: rgba(61, 74, 66, 0.3);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+@layer utilities {
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-none {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  
+  .glass-card {
+    background: var(--glass-background);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+  }
+
+  .ai-shimmer {
+    background: linear-gradient(90deg, transparent, rgba(104, 219, 169, 0.1), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 3s infinite;
+  }
+
+  .glow-emerald {
+    box-shadow: 0 0 20px rgba(5, 150, 105, 0.15);
+  }
+
+  /* Theme-aware text-white utility overrides */
+  .text-white {
+    color: var(--on-surface) !important;
+  }
+  .dark .text-white {
+    color: #ffffff !important;
+  }
+
+  .text-white\/90 {
+    color: var(--on-surface) !important;
+    opacity: 0.9;
+  }
+  .dark .text-white\/90 {
+    color: rgba(255, 255, 255, 0.9) !important;
+    opacity: 1;
+  }
+
+  .text-white\/80 {
+    color: var(--on-surface) !important;
+    opacity: 0.8;
+  }
+  .dark .text-white\/80 {
+    color: rgba(255, 255, 255, 0.8) !important;
+    opacity: 1;
+  }
+
+  .text-white\/60 {
+    color: var(--on-surface) !important;
+    opacity: 0.6;
+  }
+  .dark .text-white\/60 {
+    color: rgba(255, 255, 255, 0.6) !important;
+    opacity: 1;
+  }
+
+  .text-white\/40 {
+    color: var(--on-surface) !important;
+    opacity: 0.4;
+  }
+  .dark .text-white\/40 {
+    color: rgba(255, 255, 255, 0.4) !important;
+    opacity: 1;
+  }
+
+  /* Exceptions: Buttons and containers that MUST stay white in light mode for accessibility contrast */
+  button.text-white,
+  .bg-primary .text-white,
+  .bg-secondary .text-white,
+  .bg-[#68dba9] .text-white,
+  .bg-[#7dffa2] .text-white,
+  .bg-[#006c4a] .text-white,
+  .bg-[#006d37] .text-white,
+  .bg-[#003825] .text-white,
+  .bg-[#25a475] .text-white,
+  .bg-green-600 .text-white,
+  .bg-green-700 .text-white,
+  .bg-blue-600 .text-white,
+  .bg-red-600 .text-white,
+  .bg-indigo-600 .text-white,
+  .bg-amber-600 .text-white,
+  .bg-purple-600 .text-white,
+  .shimmer-btn,
+  .shimmer-btn *,
+  .bg-surface-container-high button.text-white,
+  .glass-card button.text-white,
+  button.bg-primary *,
+  button.bg-green-600 *,
+  button.bg-green-700 *,
+  button.bg-[#68dba9] *,
+  button.bg-red-600 * {
+    color: #ffffff !important;
+  }
+
+  /* Exceptions for opacity variants in buttons */
+  button.text-white\/80,
+  button.text-white\/60,
+  .bg-primary button.text-white\/80,
+  .bg-green-600 button.text-white\/80 {
+    color: rgba(255, 255, 255, 0.8) !important;
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+html {
+  scroll-behavior: smooth;
+}
